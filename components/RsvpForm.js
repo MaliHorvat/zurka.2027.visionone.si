@@ -150,7 +150,7 @@ export default function RsvpForm({ guests, onSaved }) {
               </label>
               <label className="field">
                 <span>Kaj prineseš? 🎁 <small className="muted">(neobvezno – ni mus)</small></span>
-                <input maxLength={200} value={f.brings} onChange={set('brings')} placeholder="Če želiš: led, šampanjec, čips, domačo rakijo … ali samo sebe" />
+                <input maxLength={200} value={f.brings} onChange={set('brings')} placeholder="karte, dobro volo, al pa samo sebe, nema veze" />
               </label>
               <label className="field">
                 <span>Do katere ure zdržim?</span>
