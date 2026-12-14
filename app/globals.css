@@ -673,3 +673,11 @@ code { background: rgba(255, 255, 255, 0.08); padding: 0.1rem 0.35rem; border-ra
 .ad-text { font-size: 0.85rem; display: flex; flex-direction: column; }
 .ad-text b { color: var(--gold-2); }
 .footer .ad { display: inline-flex; }
+
+.deadline { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.85rem 1rem; margin-bottom: 1.1rem; border-radius: 12px; background: rgba(255, 79, 163, 0.1); border: 1px solid rgba(255, 79, 163, 0.5); }
+.deadline > span { font-size: 1.5rem; line-height: 1; }
+.deadline b { display: block; color: #ff8fc4; }
+.deadline small { font-size: 0.85rem; }
+.deadline.urgent { animation: pulse 1.2s ease-in-out infinite; }
+.deadline.closed { margin: 0; background: rgba(255, 255, 255, 0.05); border-color: var(--line); }
+.deadline.closed b { color: var(--gold-2); }

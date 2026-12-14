@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/client';
-import { splitPartyName } from '@/lib/fun';
+import { isoToSl, splitPartyName } from '@/lib/fun';
 import Gate from '@/components/Gate';
 import Fireworks from '@/components/Fireworks';
 import Countdown from '@/components/Countdown';
@@ -17,12 +17,10 @@ import { GuestList, Shame, Stats, Wall } from '@/components/Sections';
 
 function formatDate(d) {
   try {
-    const s = new Intl.DateTimeFormat('sl-SI', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Ljubljana' }).format(
-      new Date(`${d}T12:00:00+01:00`)
-    );
-    return s.charAt(0).toUpperCase() + s.slice(1);
+    const w = new Intl.DateTimeFormat('sl-SI', { weekday: 'long', timeZone: 'Europe/Ljubljana' }).format(new Date(`${d}T12:00:00+01:00`));
+    return `${w.charAt(0).toUpperCase() + w.slice(1)}, ${isoToSl(d)}`;
   } catch {
-    return d;
+    return isoToSl(d);
   }
 }
 
@@ -150,7 +148,7 @@ export default function Home() {
           <div>
             <h2>Prijava <span className="emo">🥂</span></h2>
             <p className="lead">Izberi svoje ime, povej, ali prideš, in nam zaupaj svoje želje.</p>
-            <RsvpForm guests={guests} onSaved={load} />
+            <RsvpForm guests={guests} onSaved={load} settings={settings} />
           </div>
         </section>
 

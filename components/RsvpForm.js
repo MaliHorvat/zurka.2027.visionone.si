@@ -1,13 +1,13 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { api, champagne, confetti, guestName, initials, photoUrl, sadTrombone } from '@/lib/client';
-import { EXCUSES, STAY_LEVELS, excuseFor, randomExcuse } from '@/lib/fun';
+import { EXCUSES, STAY_LEVELS, excuseFor, isoToSl, randomExcuse, rsvpClosed, rsvpDeadline } from '@/lib/fun';
 
 const EXCUSE_COUNT = EXCUSES.length;
 
 const EMPTY = { status: '', wish_party: '', wish_2027: '', brings: '', stay: 3 };
 
-export default function RsvpForm({ guests, onSaved }) {
+export default function RsvpForm({ guests, onSaved, settings }) {
   const [id, setId] = useState('');
   const [pin, setPin] = useState('');
   const [f, setF] = useState(EMPTY);
@@ -66,11 +66,40 @@ export default function RsvpForm({ guests, onSaved }) {
     }
   }
 
+  const deadlineSl = isoToSl(settings?.rsvp_deadline);
+  const hasDeadline = rsvpDeadline(settings) !== null;
+  const closed = rsvpClosed(settings);
+  const daysLeft = hasDeadline ? Math.ceil((rsvpDeadline(settings) - Date.now()) / 86400000) : null;
+
+  if (closed)
+    return (
+      <div className="card rsvp">
+        <div className="deadline closed">
+          <span>🔒</span>
+          <div>
+            <b>Prijave so zaprte od {deadlineSl}.</b>
+            <small>Kdor se ni odloču, se je odloču. Za nujne spremembe pokliči gazdo.</small>
+          </div>
+        </div>
+      </div>
+    );
+
   const url = photoUrl(g);
   const stay = STAY_LEVELS[Number(f.stay)] || STAY_LEVELS[3];
 
   return (
     <form className="card rsvp" onSubmit={submit}>
+      {hasDeadline && (
+        <div className={`deadline ${daysLeft !== null && daysLeft <= 3 ? 'urgent' : ''}`}>
+          <span>⏰</span>
+          <div>
+            <b>Od {deadlineSl} glasovanje za prisotnost ne bo več mogoče!</b>
+            <small>
+              {daysLeft > 1 ? `Še ${daysLeft} dni, da se odločiš.` : 'Zadnji dan! Hitro!'} Kasneje odgovora ne boš mogel ne oddati ne spremeniti.
+            </small>
+          </div>
+        </div>
+      )}
       <label className="field">
         <span>Kdo si?</span>
         <select value={id} onChange={(e) => setId(e.target.value)} required>

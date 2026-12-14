@@ -2,7 +2,7 @@ import { getGuest, saveRsvp } from '@/lib/db';
 import { fail, hashPin, json, safeEqual, sleep } from '@/lib/auth';
 import { portalGuard } from '@/lib/guard';
 import { LIMITS } from '@/lib/config';
-import { STAY_LEVELS, titleFor } from '@/lib/fun';
+import { STAY_LEVELS, isoToSl, rsvpClosed, titleFor } from '@/lib/fun';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,6 +11,9 @@ const txt = (v, max) => String(v ?? '').trim().slice(0, max);
 export async function POST(req) {
   const g = await portalGuard();
   if (g.resp) return g.resp;
+  if (rsvpClosed(g.settings)) {
+    return fail(`Prijave so se zaprle ${isoToSl(g.settings.rsvp_deadline)}. Za spremembe pokliči gazdo. 📞`, 403);
+  }
   const b = await req.json().catch(() => ({}));
   const guest = await getGuest(b.id);
   if (!guest) return fail('Tega gosta ni na seznamu.', 404);

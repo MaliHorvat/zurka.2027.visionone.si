@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { api, guestName, initials, photoUrl, resizeImage } from '@/lib/client';
-import { BETS, stayLabel, titleFor } from '@/lib/fun';
+import { BETS, isoToSl, slToIso, stayLabel, titleFor } from '@/lib/fun';
 
 const FACE_SIZE = 420;
 
@@ -117,8 +117,9 @@ function Setup({ onDone }) {
 
 const SETTING_FIELDS = [
   ['party_name', 'Ime žurke (deli loči z » - «)'],
-  ['party_date', 'Datum (LLLL-MM-DD)'],
+  ['party_date', 'Datum žurke (dd.mm.llll)'],
   ['party_time', 'Ura začetka (HH:MM)'],
+  ['rsvp_deadline', 'Rok za prijavo – od tega dne ni več mogoče (dd.mm.llll)'],
   ['location_name', 'Ime lokacije'],
   ['address', 'Naslov (za Google Maps)'],
   ['access_code', 'Vstopna koda za goste'],
@@ -128,7 +129,9 @@ function Settings() {
   const [s, setS] = useState(null);
   const [msg, setMsg] = useState(null);
   useEffect(() => {
-    api('/api/admin/settings').then((r) => setS(r.settings)).catch((e) => setMsg({ err: e.message }));
+    api('/api/admin/settings')
+      .then((r) => setS({ ...r.settings, party_date: isoToSl(r.settings.party_date), rsvp_deadline: isoToSl(r.settings.rsvp_deadline) }))
+      .catch((e) => setMsg({ err: e.message }));
   }, []);
   if (!s) return <div className="card">Nalagam nastavitve …</div>;
   return (
@@ -138,7 +141,13 @@ function Settings() {
         e.preventDefault();
         setMsg(null);
         try {
-          await api('/api/admin/settings', { method: 'PUT', body: s });
+          const body = { ...s };
+          for (const k of ['party_date', 'rsvp_deadline']) {
+            const iso = slToIso(s[k]);
+            if (!iso) throw new Error(`Datum »${s[k]}« ni v obliki dd.mm.llll`);
+            body[k] = iso;
+          }
+          await api('/api/admin/settings', { method: 'PUT', body });
           setMsg({ ok: 'Shranjeno ✅ (če si zamenjal kodo, morajo gostje vpisati novo)' });
         } catch (ex) {
           setMsg({ err: ex.message });
