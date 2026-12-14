@@ -522,3 +522,8 @@ code { background: rgba(255, 255, 255, 0.08); padding: 0.1rem 0.35rem; border-ra
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
 }
+
+.money { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.85rem 1rem; margin-bottom: 1.1rem; border-radius: 12px; background: rgba(245, 215, 110, 0.1); border: 1px solid rgba(245, 215, 110, 0.45); }
+.money > span { font-size: 1.6rem; line-height: 1; }
+.money b { display: block; color: var(--gold-2); }
+.money small { color: var(--text); font-size: 0.85rem; }

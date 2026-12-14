@@ -133,6 +133,13 @@ export default function RsvpForm({ guests, onSaved }) {
 
           {f.status === 'yes' && (
             <div className="fields">
+              <div className="money">
+                <span>💰</span>
+                <div>
+                  <b>Prispevek: okrog 10 €</b>
+                  <small>Denar se pobira na žurki. Točen znesek določimo na dan dogodka ali dan prej.</small>
+                </div>
+              </div>
               <label className="field">
                 <span>Želje za žurko 🎶</span>
                 <textarea rows={2} maxLength={500} value={f.wish_party} onChange={set('wish_party')} placeholder="Glasba, pijača, hrana, kdo naj pleše na mizi …" />
@@ -142,8 +149,8 @@ export default function RsvpForm({ guests, onSaved }) {
                 <textarea rows={2} maxLength={500} value={f.wish_2027} onChange={set('wish_2027')} placeholder="Da bi končno šel v fitnes? Da bi zadel na lotu? …" />
               </label>
               <label className="field">
-                <span>Kaj prineseš? 🎁</span>
-                <input maxLength={200} value={f.brings} onChange={set('brings')} placeholder="Led, šampanjec, čips, domačo rakijo, samo sebe …" />
+                <span>Kaj prineseš? 🎁 <small className="muted">(neobvezno – ni mus)</small></span>
+                <input maxLength={200} value={f.brings} onChange={set('brings')} placeholder="Če želiš: led, šampanjec, čips, domačo rakijo … ali samo sebe" />
               </label>
               <label className="field">
                 <span>Do katere ure zdržim?</span>
