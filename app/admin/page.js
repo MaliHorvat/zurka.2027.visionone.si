@@ -427,7 +427,7 @@ function AdminSongs() {
   return (
     <div className="card">
       <h2>Top lista</h2>
-      <p className="hint">{songs.length} pesmi. Ta seznam lahko daš DJ-ju.</p>
+      <p className="hint">Glasbene želje</p>
       <ol className="chart">
         {songs.map((s, i) => (
           <li key={s.id}>
