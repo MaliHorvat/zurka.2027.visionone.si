@@ -80,9 +80,7 @@ export default function Disc({ guests }) {
             <span className={`pill ${act.status}`}>{STATUS_TXT[act.status]}</span>
             <em>{titleFor(act)}</em>
           </>
-        ) : (
-          <span className="muted">Pokaži na obraz in plošča se ustavi 💿</span>
-        )}
+        ) : null}
       </div>
     </div>
   );
