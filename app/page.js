@@ -114,41 +114,41 @@ export default function Home() {
       <main className="content">
         <section id="prijava" className="section split">
           <div>
-            <h2>Kdo pride? 💿</h2>
+            <h2>Kdo pride? <span className="emo">💿</span></h2>
             <p className="lead">Vsi povabljeni na eni plošči. Kdor pride, sveti. Kdor ne, je siv.</p>
             <Disc guests={guests} />
           </div>
           <div>
-            <h2>Prijava 🥂</h2>
+            <h2>Prijava <span className="emo">🥂</span></h2>
             <p className="lead">Izberi svoje ime, povej, ali prideš, in nam zaupaj svoje želje.</p>
             <RsvpForm guests={guests} onSaved={load} />
           </div>
         </section>
 
         <section id="gostje" className="section">
-          <h2>Seznam gostov 📋</h2>
+          <h2>Seznam gostov <span className="emo">📋</span></h2>
           <GuestList guests={guests} />
         </section>
 
         <section id="zid" className="section">
-          <h2>Zid želja ✨</h2>
+          <h2>Zid želja <span className="emo">✨</span></h2>
           <p className="lead">Želje za žurko in za leto 2027. Javno. Brez cenzure (skoraj).</p>
           <Wall guests={guests} />
         </section>
 
         <section id="sramota" className="section">
-          <h2>Sramotilna tabla 💀</h2>
+          <h2>Sramotilna tabla <span className="emo">💀</span></h2>
           <p className="lead">Tukaj so tisti, ki so izbrali kavč. Izgovore smo jim izbrali sami.</p>
           <Shame guests={guests} />
         </section>
 
         <section id="statistika" className="section">
-          <h2>Statistika žurke 📊</h2>
+          <h2>Statistika žurke <span className="emo">📊</span></h2>
           <Stats guests={guests} />
         </section>
 
         <section id="spomini" className="section">
-          <h2>Spominska knjiga 📸</h2>
+          <h2>Spominska knjiga <span className="emo">📸</span></h2>
           <p className="lead">Naloži slike z žurke. Na koncu si vsak lahko prenese vse naenkrat.</p>
           <Memories guests={guests} />
         </section>

@@ -527,3 +527,5 @@ code { background: rgba(255, 255, 255, 0.08); padding: 0.1rem 0.35rem; border-ra
 .money > span { font-size: 1.6rem; line-height: 1; }
 .money b { display: block; color: var(--gold-2); }
 .money small { color: var(--text); font-size: 0.85rem; }
+
+.emo { -webkit-text-fill-color: initial; color: initial; background: none; filter: none; }
