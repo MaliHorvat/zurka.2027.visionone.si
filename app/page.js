@@ -162,7 +162,7 @@ export default function Home() {
           <div className="sig-joke">
             Pritožbe sprejemam 1. 1. 2027 med 14:00 in 14:05, če bom buden.
             <br />
-            Podpisano z levo roko, ker je v desni kozarec. 🥂
+            Podpisano z levo roko, ker držin v desni pivo. 🍺
           </div>
         </div>
         <a href="/admin" className="muted">admin</a>
