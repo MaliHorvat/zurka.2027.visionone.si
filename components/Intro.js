@@ -7,7 +7,7 @@ import { champagne, confetti } from '@/lib/client';
 const STEPS = [
   {
     emoji: '🎆',
-    q: 'Si prpravleni na novo leto?',
+    q: 'Si prpravlen na novo leto?',
     yes: ['DA!'],
   },
   {
