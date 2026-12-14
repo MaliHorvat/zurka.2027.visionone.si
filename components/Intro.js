@@ -23,8 +23,8 @@ const STEPS = [
   },
   {
     emoji: '😴',
-    q: 'Oblubiš ke neboš prvi zospa na mize?',
-    yes: ['Obluben 🤞', 'Nič ne obluben 😅'],
+    q: 'Oblübiš ke neboš prvi zospa na mize?',
+    yes: ['Oblüben 🤞', 'Nič ne oblüben 😅'],
   },
   {
     emoji: '🍺',
