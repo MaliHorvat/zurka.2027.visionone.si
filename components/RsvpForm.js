@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { api, champagne, confetti, guestName, initials, photoUrl, sadTrombone } from '@/lib/client';
-import { STAY_LEVELS, excuseFor } from '@/lib/fun';
+import { EXCUSES, STAY_LEVELS, excuseFor, randomExcuse } from '@/lib/fun';
+
+const EXCUSE_COUNT = EXCUSES.length;
 
 const EMPTY = { status: '', wish_party: '', wish_2027: '', brings: '', stay: 3 };
 
@@ -11,6 +13,7 @@ export default function RsvpForm({ guests, onSaved }) {
   const [f, setF] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
+  const [excuse, setExcuse] = useState('');
 
   const g = guests.find((x) => String(x.id) === String(id));
 
@@ -26,6 +29,7 @@ export default function RsvpForm({ guests, onSaved }) {
     setMsg(null);
     setPin('');
     if (!g) return setF(EMPTY);
+    setExcuse(excuseFor(g.id));
     setF({
       status: g.status === 'pending' ? '' : g.status,
       wish_party: g.wish_party || '',
@@ -52,7 +56,7 @@ export default function RsvpForm({ guests, onSaved }) {
         setMsg({ ok: `Zabeleženo! Tvoj uradni naziv: ${r.title}` });
       } else {
         sadTrombone();
-        setMsg({ ok: `Zabeleženo. Tvoj uradni izgovor: »${excuseFor(g.id)}« Vidimo se na sramotilni tabli. 💀` });
+        setMsg({ ok: `Zabeleženo. Tvoj uradni izgovor: »${excuse}« Vidimo se na sramotilni tabli. 💀` });
       }
       onSaved?.();
     } catch (err) {
@@ -165,7 +169,13 @@ export default function RsvpForm({ guests, onSaved }) {
           {f.status === 'no' && (
             <div className="fields">
               <div className="excuse-preview">
-                Tvoj uradni izgovor bo: <em>»{excuseFor(g.id)}«</em>
+                Tvoj izgovor: <em>»{excuse}«</em>
+                <button type="button" className="btn small" style={{ marginLeft: 8 }} onClick={() => setExcuse(randomExcuse(excuse))}>
+                  🎲 Drug izgovor
+                </button>
+                <div className="muted" style={{ fontSize: '0.8rem', marginTop: 4 }}>
+                  Na sramotilni tabli se ti bodo izgovori sami menjavali. Imamo jih {EXCUSE_COUNT}.
+                </div>
               </div>
               <label className="field">
                 <span>Vsaj novoletna želja za 2027? ✨</span>

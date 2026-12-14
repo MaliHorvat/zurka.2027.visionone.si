@@ -535,3 +535,6 @@ code { background: rgba(255, 255, 255, 0.08); padding: 0.1rem 0.35rem; border-ra
 .sig-name { font-family: 'Brush Script MT', 'Segoe Script', 'Snell Roundhand', cursive; font-size: 2.4rem; color: var(--gold-2); transform: rotate(-4deg); line-height: 1; padding: 0 1rem 0.3rem; border-bottom: 1px solid var(--gold); }
 .sig-role { margin-top: 0.5rem; font-family: var(--serif); font-style: italic; color: var(--gold-3); font-size: 1rem; }
 .sig-joke { margin-top: 0.6rem; font-size: 0.8rem; color: var(--muted); }
+
+.excuse-rot { display: block; font-style: italic; cursor: pointer; transition: opacity 0.35s, transform 0.35s; min-height: 2.6em; }
+.excuse-rot.out { opacity: 0; transform: translateY(4px); }

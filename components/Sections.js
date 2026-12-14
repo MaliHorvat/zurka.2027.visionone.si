@@ -1,6 +1,7 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { guestName, initials, photoUrl } from '@/lib/client';
-import { STAY_LEVELS, excuseFor, stayLabel, titleFor } from '@/lib/fun';
+import { STAY_LEVELS, excuseFor, randomExcuse, stayLabel, titleFor } from '@/lib/fun';
 
 function Mini({ g }) {
   const url = photoUrl(g);
@@ -72,6 +73,27 @@ export function Wall({ guests }) {
   );
 }
 
+function RotatingExcuse({ id }) {
+  const [ex, setEx] = useState(() => excuseFor(id));
+  const [fade, setFade] = useState(false);
+  useEffect(() => {
+    const ms = 4500 + ((id * 977) % 3000);
+    const t = setInterval(() => {
+      setFade(true);
+      setTimeout(() => {
+        setEx((cur) => randomExcuse(cur));
+        setFade(false);
+      }, 350);
+    }, ms);
+    return () => clearInterval(t);
+  }, [id]);
+  return (
+    <em className={`excuse-rot ${fade ? 'out' : ''}`} onClick={() => setEx((cur) => randomExcuse(cur))} title="Klikni za nov izgovor">
+      »{ex}«
+    </em>
+  );
+}
+
 export function Shame({ guests }) {
   const list = guests.filter((g) => g.status === 'no');
   if (!list.length)
@@ -86,8 +108,8 @@ export function Shame({ guests }) {
             <div className="wanted-photo">{url ? <img src={url} alt="" loading="lazy" /> : <span>{initials(g)}</span>}</div>
             <strong>{guestName(g)}</strong>
             <div className="wanted-ex">
-              Uradni izgovor:
-              <em>»{excuseFor(g.id)}«</em>
+              Uradni izgovor dneva:
+              <RotatingExcuse id={g.id} />
             </div>
             <div className="stamp">DEZERTER</div>
           </div>
