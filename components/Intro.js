@@ -12,7 +12,7 @@ const STEPS = [
   },
   {
     emoji: '🤨',
-    q: 'Si sigurni? Tü ni šale.',
+    q: 'Si sigurni? Nega tü heca.',
     yes: ['DA, SIGURNO'],
     runaway: 'NE',
   },
@@ -23,13 +23,13 @@ const STEPS = [
   },
   {
     emoji: '😴',
-    q: 'Obljubiš, ka nedeš prvi zaspa na mizi?',
-    yes: ['Obljubin 🤞', 'Nič ne obljubin 😅'],
+    q: 'Oblubiš ke neboš prvi zospa na mize?',
+    yes: ['Obluben 🤞', 'Nič ne obluben 😅'],
   },
   {
     emoji: '🍺',
     q: 'Pa za konec: kak dugo zdržiš?',
-    yes: ['Do polnoči', 'Do jütra', 'Do 2028'],
+    yes: ['Do polnoči', 'Do vujtrega', 'Do 2028'],
   },
   {
     emoji: '🔥',
