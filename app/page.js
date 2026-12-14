@@ -156,6 +156,15 @@ export default function Home() {
 
       <footer className="footer">
         <p>Organizator ne odgovarja za izgubljene čevlje, dostojanstvo in spomin na leto 2026.</p>
+        <div className="signature">
+          <div className="sig-name">Horvat Marsel</div>
+          <div className="sig-role">Gazda spl. strani 2026</div>
+          <div className="sig-joke">
+            Pritožbe sprejemam 1. 1. 2027 med 14:00 in 14:05, če bom buden.
+            <br />
+            Podpisano z levo roko, ker je v desni kozarec. 🥂
+          </div>
+        </div>
         <a href="/admin" className="muted">admin</a>
       </footer>
     </>
