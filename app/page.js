@@ -8,6 +8,9 @@ import Countdown from '@/components/Countdown';
 import Disc from '@/components/Disc';
 import RsvpForm from '@/components/RsvpForm';
 import Memories from '@/components/Memories';
+import Songs from '@/components/Songs';
+import Bets from '@/components/Bets';
+import Rating from '@/components/Rating';
 import { GuestList, Shame, Stats, Wall } from '@/components/Sections';
 
 function formatDate(d) {
@@ -65,9 +68,13 @@ export default function Home() {
         <a href="#prijava">Prijava</a>
         <a href="#gostje">Gostje</a>
         <a href="#zid">Zid želja</a>
+        <a href="#glasba">Top lista</a>
+        <a href="#stave">Stave</a>
         <a href="#sramota">Sramotilna tabla</a>
         <a href="#statistika">Statistika</a>
         <a href="#spomini">Spominska knjiga</a>
+        <a href="#ocena">Ocena</a>
+        <a href="/tv">📺 TV</a>
       </nav>
 
       <header className="hero">
@@ -136,6 +143,18 @@ export default function Home() {
           <Wall guests={guests} />
         </section>
 
+        <section id="glasba" className="section">
+          <h2>Silvestrska top lista <span className="emo">🎶</span></h2>
+          <p className="lead">Predlagaj pesmi in glasuj za najboljše. DJ dobi seznam, kar je na vrhu, se zavrti.</p>
+          <Songs guests={guests} />
+        </section>
+
+        <section id="stave" className="section">
+          <h2>Stave za večer <span className="emo">🎲</span></h2>
+          <p className="lead">Kdo bo kaj ušpičil? Stavi zdaj, gazda po žurki razglasi uradne zmagovalce.</p>
+          <Bets guests={guests} />
+        </section>
+
         <section id="sramota" className="section">
           <h2>Sramotilna tabla <span className="emo">💀</span></h2>
           <p className="lead">Tukaj so tisti, ki so izbrali kavč. Izgovore smo jim izbrali sami.</p>
@@ -151,6 +170,12 @@ export default function Home() {
           <h2>Spominska knjiga <span className="emo">📸</span></h2>
           <p className="lead">Naloži slike z žurke. Na koncu si vsak lahko prenese vse naenkrat.</p>
           <Memories guests={guests} />
+        </section>
+
+        <section id="ocena" className="section">
+          <h2>Ocena žurke <span className="emo">🍺</span></h2>
+          <p className="lead">Od 1 do 5 piv. Bodi pošten. Gazda bere.</p>
+          <Rating settings={settings} />
         </section>
       </main>
 

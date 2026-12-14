@@ -44,13 +44,20 @@ export default function Fireworks() {
     const onDown = (e) => {
       if (reduce) return;
       if (e.target.closest?.('input, textarea, select, label, .no-fw')) return;
-      const x = e.clientX * dpr, y = e.clientY * dpr;
+      spawn(e.clientX, e.clientY);
+    };
+    const onBurst = (e) => {
+      if (reduce) return;
+      spawn(e.detail?.x ?? innerWidth / 2, e.detail?.y ?? innerHeight / 2, e.detail?.big);
+    };
+    const spawn = (cx, cy, big) => {
+      const x = cx * dpr, y = cy * dpr;
       const c1 = colors[(Math.random() * colors.length) | 0];
       const c2 = colors[(Math.random() * colors.length) | 0];
-      const n = 46;
+      const n = big ? 90 : 46;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2 + Math.random() * 0.2;
-        const sp = (2.2 + Math.random() * 3.2) * dpr;
+        const sp = (2.2 + Math.random() * 3.2) * dpr * (big ? 2.2 : 1);
         const max = 45 + Math.random() * 25;
         parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: max, max, s: (1.4 + Math.random() * 1.6) * dpr, c: i % 2 ? c1 : c2 });
       }
@@ -60,9 +67,11 @@ export default function Fireworks() {
       }
     };
     window.addEventListener('pointerdown', onDown);
+    window.addEventListener('zurka-fw', onBurst);
     window.addEventListener('resize', resize);
     return () => {
       window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('zurka-fw', onBurst);
       window.removeEventListener('resize', resize);
     };
   }, []);

@@ -14,7 +14,10 @@ zid želja, sramotilna tabla, statistika in spominska knjiga s prenosom vseh sli
 3. Odpri **`/admin`**, prijavi se z `ADMIN_PASSWORD`, vpiši vstopno kodo in naslov → **Ustvari tabele**.
 4. V adminu dodaj goste (ime, priimek, slika obraza). Gostom pošlji povezavo in skrivno kodo.
 
-Portal ustvari samo tabele `zurka_settings`, `zurka_guests` in `zurka_memories`.
+Portal ustvari samo tabele z imeni `zurka_*` (nastavitve, gostje, spomini, top lista, stave, ocene).
+Nove tabele za top listo, stave in ocene se ustvarijo same ob prvi uporabi.
+
+**TV način:** `/tv` odpri na računalniku, priklopljenem na TV, in klikni »Cel zaslon«.
 Ostalih tabel v bazi se ne dotika.
 
 ## Zasebnost

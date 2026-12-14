@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { api, guestName, initials, photoUrl, resizeImage } from '@/lib/client';
-import { stayLabel, titleFor } from '@/lib/fun';
+import { BETS, stayLabel, titleFor } from '@/lib/fun';
 
 const FACE_SIZE = 420;
 
@@ -417,6 +417,80 @@ function AdminMemories() {
   );
 }
 
+function AdminSongs() {
+  const [songs, setSongs] = useState(null);
+  const load = useCallback(() => api('/api/songs').then((r) => setSongs(r.songs)).catch(() => setSongs([])), []);
+  useEffect(() => {
+    load();
+  }, [load]);
+  if (!songs) return null;
+  return (
+    <div className="card">
+      <h2>Top lista</h2>
+      <p className="hint">{songs.length} pesmi. Ta seznam lahko daš DJ-ju.</p>
+      <ol className="chart">
+        {songs.map((s, i) => (
+          <li key={s.id}>
+            <span className="rank">{i + 1}</span>
+            <div className="song-main"><strong>{s.title}</strong><small>{s.votes} glasov</small></div>
+            <button
+              className="btn small danger"
+              onClick={async () => {
+                if (!window.confirm(`Izbrišem »${s.title}«?`)) return;
+                await api(`/api/admin/songs/${s.id}`, { method: 'DELETE' }).catch((e) => alert(e.message));
+                load();
+              }}
+            >
+              Izbriši
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function AdminBets({ guests }) {
+  const [data, setData] = useState(null);
+  const load = useCallback(() => api('/api/bets').then((r) => setData(r.bets)).catch(() => setData({})), []);
+  useEffect(() => {
+    load();
+  }, [load]);
+  if (!data) return null;
+  const byId = Object.fromEntries(guests.map((g) => [g.id, g]));
+  return (
+    <div className="card">
+      <h2>Stave – uradni zmagovalci</h2>
+      <p className="hint">Po žurki izberi, kdo je res zmagal. Na portalu se prikaže 🏆, gostje pa vidijo, ali so zadeli.</p>
+      <div className="grid2">
+        {BETS.map((b) => {
+          const d = data[b.key] || { counts: {}, winner: null };
+          const top = Object.entries(d.counts).sort((a, c) => c[1] - a[1]).slice(0, 3)
+            .map(([gid, n]) => `${byId[gid]?.first_name || '?'} (${n})`).join(', ');
+          return (
+            <label key={b.key} className="field">
+              <span>{b.q}</span>
+              <select
+                value={d.winner || ''}
+                onChange={async (e) => {
+                  await api('/api/admin/bets', { method: 'PUT', body: { bet: b.key, guest_id: e.target.value || null } }).catch((ex) => alert(ex.message));
+                  load();
+                }}
+              >
+                <option value="">— še ni razglašeno —</option>
+                {guests.map((g) => (
+                  <option key={g.id} value={g.id}>{guestName(g)}</option>
+                ))}
+              </select>
+              <small className="muted">Stave: {top || 'še nobene'}</small>
+            </label>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function Admin() {
   const [st, setSt] = useState(null);
   const [guests, setGuests] = useState([]);
@@ -446,6 +520,7 @@ export default function Admin() {
         {st.admin && (
           <div className="row-actions">
             <a className="btn" href="/">Odpri portal ↗</a>
+            <a className="btn" href="/tv">📺 TV način</a>
             <button
               className="btn"
               onClick={async () => {
@@ -470,6 +545,8 @@ export default function Admin() {
               <Settings />
               <AddGuests onChange={loadGuests} />
               <Guests guests={guests} onChange={loadGuests} />
+              <AdminSongs />
+              <AdminBets guests={guests} />
               <AdminMemories />
             </>
           )}
