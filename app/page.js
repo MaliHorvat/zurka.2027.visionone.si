@@ -212,7 +212,7 @@ export default function Home() {
             Podpisano z levo roko, ker držin v desni pivo. 🍺
           </div>
         </div>
-        <a className="ad no-fw" href="https://visionone.si" target="_blank" rel="noreferrer">
+        <a className="ad no-fw" href="https://visionone.si/produkti" target="_blank" rel="noreferrer">
           <span className="ad-tag">Reklama</span>
           <span className="ad-text">
             Rabiš tudi ti noro spletno stran?
