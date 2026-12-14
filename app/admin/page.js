@@ -312,7 +312,6 @@ function GuestRow({ g, onChange }) {
         {g.wish_party && <div>🎉 {g.wish_party}</div>}
         {g.wish_2027 && <div>✨ {g.wish_2027}</div>}
         {g.brings && <div>🎁 {g.brings}</div>}
-        {g.plus_one && <div>👯 +1 {g.plus_one}</div>}
         {g.stay !== null && <div>⏰ {stayLabel(g.stay)}</div>}
       </td>
       <td>

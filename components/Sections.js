@@ -33,7 +33,6 @@ export function GuestList({ guests }) {
                   <Mini g={g} />
                   <div>
                     <strong>{guestName(g)}</strong>
-                    {g.plus_one && st === 'yes' && <span className="plus"> +1 {g.plus_one}</span>}
                     <small>{titleFor(g)}</small>
                   </div>
                 </li>
@@ -102,7 +101,6 @@ export function Stats({ guests }) {
   const yes = guests.filter((g) => g.status === 'yes');
   const no = guests.filter((g) => g.status === 'no');
   const pending = guests.filter((g) => g.status === 'pending');
-  const plus = yes.filter((g) => g.plus_one).length;
   const stays = yes.map((g) => g.stay).filter((s) => s !== null && s !== undefined);
   const avg = stays.length ? Math.round(stays.reduce((a, b) => a + b, 0) / stays.length) : null;
   const hero = yes.filter((g) => g.stay !== null).sort((a, b) => b.stay - a.stay)[0];
@@ -111,7 +109,7 @@ export function Stats({ guests }) {
   return (
     <>
       <div className="stats">
-        <div className="stat"><b>{yes.length + plus}</b><span>glav na žurki (s +1)</span></div>
+        <div className="stat"><b>{yes.length}</b><span>glav na žurki</span></div>
         <div className="stat"><b>{pct}%</b><span>udeležba</span></div>
         <div className="stat"><b>{no.length}</b><span>dezerterjev</span></div>
         <div className="stat"><b>{pending.length}</b><span>še razmišlja</span></div>

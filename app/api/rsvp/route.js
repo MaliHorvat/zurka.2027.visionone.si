@@ -39,7 +39,7 @@ export async function POST(req) {
     wish_party: yes ? txt(b.wish_party, LIMITS.wish) : '',
     wish_2027: txt(b.wish_2027, LIMITS.wish),
     brings: yes ? txt(b.brings, LIMITS.brings) : '',
-    plus_one: yes ? txt(b.plus_one, LIMITS.plusOne) : '',
+    plus_one: '',
     stay,
   };
   await saveRsvp(guest.id, data, newPinHash);

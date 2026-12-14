@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { api, champagne, confetti, guestName, initials, photoUrl, sadTrombone } from '@/lib/client';
 import { STAY_LEVELS, excuseFor } from '@/lib/fun';
 
-const EMPTY = { status: '', wish_party: '', wish_2027: '', brings: '', plus_one: '', stay: 3 };
+const EMPTY = { status: '', wish_party: '', wish_2027: '', brings: '', stay: 3 };
 
 export default function RsvpForm({ guests, onSaved }) {
   const [id, setId] = useState('');
@@ -31,7 +31,6 @@ export default function RsvpForm({ guests, onSaved }) {
       wish_party: g.wish_party || '',
       wish_2027: g.wish_2027 || '',
       brings: g.brings || '',
-      plus_one: g.plus_one || '',
       stay: g.stay ?? 3,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -145,10 +144,6 @@ export default function RsvpForm({ guests, onSaved }) {
               <label className="field">
                 <span>Kaj prineseš? 🎁</span>
                 <input maxLength={200} value={f.brings} onChange={set('brings')} placeholder="Led, šampanjec, čips, domačo rakijo, samo sebe …" />
-              </label>
-              <label className="field">
-                <span>+1 (s kom prideš)</span>
-                <input maxLength={120} value={f.plus_one} onChange={set('plus_one')} placeholder="Pusti prazno, če prideš sam" />
               </label>
               <label className="field">
                 <span>Do katere ure zdržim?</span>
