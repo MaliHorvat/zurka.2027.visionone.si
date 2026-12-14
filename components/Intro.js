@@ -12,7 +12,7 @@ const STEPS = [
   },
   {
     emoji: '🤨',
-    q: 'Si sigurni? Nega tü heca.',
+    q: 'Si siguren? Nega tü heca.',
     yes: ['DA, SIGURNO'],
     runaway: 'NE',
   },
