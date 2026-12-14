@@ -1,0 +1,184 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { api, champagne, confetti, guestName, initials, photoUrl, sadTrombone } from '@/lib/client';
+import { STAY_LEVELS, excuseFor } from '@/lib/fun';
+
+const EMPTY = { status: '', wish_party: '', wish_2027: '', brings: '', plus_one: '', stay: 3 };
+
+export default function RsvpForm({ guests, onSaved }) {
+  const [id, setId] = useState('');
+  const [pin, setPin] = useState('');
+  const [f, setF] = useState(EMPTY);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null);
+
+  const g = guests.find((x) => String(x.id) === String(id));
+
+  useEffect(() => {
+    try {
+      const last = localStorage.getItem('zurka_jaz');
+      if (last && guests.some((x) => String(x.id) === last)) setId(last);
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    setMsg(null);
+    setPin('');
+    if (!g) return setF(EMPTY);
+    setF({
+      status: g.status === 'pending' ? '' : g.status,
+      wish_party: g.wish_party || '',
+      wish_2027: g.wish_2027 || '',
+      brings: g.brings || '',
+      plus_one: g.plus_one || '',
+      stay: g.stay ?? 3,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+
+  const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
+
+  async function submit(e) {
+    e.preventDefault();
+    if (!f.status) return setMsg({ err: 'Najprej povej, ali prideš. 🙃' });
+    setBusy(true);
+    setMsg(null);
+    try {
+      const r = await api('/api/rsvp', { method: 'POST', body: { id: g.id, pin, ...f, stay: Number(f.stay) } });
+      try { localStorage.setItem('zurka_jaz', String(g.id)); } catch {}
+      if (f.status === 'yes') {
+        champagne();
+        confetti();
+        setMsg({ ok: `Zabeleženo! Tvoj uradni naziv: ${r.title}` });
+      } else {
+        sadTrombone();
+        setMsg({ ok: `Zabeleženo. Tvoj uradni izgovor: »${excuseFor(g.id)}« Vidimo se na sramotilni tabli. 💀` });
+      }
+      onSaved?.();
+    } catch (err) {
+      setMsg({ err: err.message });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const url = photoUrl(g);
+  const stay = STAY_LEVELS[Number(f.stay)] || STAY_LEVELS[3];
+
+  return (
+    <form className="card rsvp" onSubmit={submit}>
+      <label className="field">
+        <span>Kdo si?</span>
+        <select value={id} onChange={(e) => setId(e.target.value)} required>
+          <option value="">— izberi svoje ime —</option>
+          {guests.map((x) => (
+            <option key={x.id} value={x.id}>
+              {guestName(x)} {x.status === 'yes' ? '✅' : x.status === 'no' ? '❌' : ''}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      {g && (
+        <>
+          <div className="me">
+            <div className={`me-face ${g.status}`}>
+              {url ? <img src={url} alt="" /> : <span>{initials(g)}</span>}
+            </div>
+            <div>
+              <strong>Živjo, {g.first_name}!</strong>
+              <div className="muted">
+                {g.status === 'pending'
+                  ? 'Še nisi odgovoril. Cel portal te čaka.'
+                  : 'Odgovor si že oddal, lahko ga popraviš.'}
+              </div>
+            </div>
+          </div>
+
+          <label className="field">
+            <span>{g.has_pin ? 'Tvoj PIN' : 'Izmisli si 4-mestni PIN'}</span>
+            <input
+              inputMode="numeric"
+              pattern="\d{4}"
+              maxLength={4}
+              value={pin}
+              onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
+              placeholder="••••"
+              required
+              autoComplete="off"
+            />
+            <small className="muted">
+              {g.has_pin
+                ? 'Isti PIN, kot si ga izbral prvič.'
+                : 'Da ti kak šaljivec ne bo spreminjal odgovora. Zapomni si ga!'}
+            </small>
+          </label>
+
+          <div className="choice">
+            <button
+              type="button"
+              className={`btn big yes ${f.status === 'yes' ? 'sel' : ''}`}
+              onClick={() => setF((x) => ({ ...x, status: 'yes' }))}
+            >
+              JA, PRIDEM! 🥂
+            </button>
+            <button
+              type="button"
+              className={`btn big no ${f.status === 'no' ? 'sel' : ''}`}
+              onClick={() => setF((x) => ({ ...x, status: 'no' }))}
+            >
+              Ne morem 😢
+            </button>
+          </div>
+
+          {f.status === 'yes' && (
+            <div className="fields">
+              <label className="field">
+                <span>Želje za žurko 🎶</span>
+                <textarea rows={2} maxLength={500} value={f.wish_party} onChange={set('wish_party')} placeholder="Glasba, pijača, hrana, kdo naj pleše na mizi …" />
+              </label>
+              <label className="field">
+                <span>Novoletna želja za 2027 ✨</span>
+                <textarea rows={2} maxLength={500} value={f.wish_2027} onChange={set('wish_2027')} placeholder="Da bi končno šel v fitnes? Da bi zadel na lotu? …" />
+              </label>
+              <label className="field">
+                <span>Kaj prineseš? 🎁</span>
+                <input maxLength={200} value={f.brings} onChange={set('brings')} placeholder="Led, šampanjec, čips, domačo rakijo, samo sebe …" />
+              </label>
+              <label className="field">
+                <span>+1 (s kom prideš)</span>
+                <input maxLength={120} value={f.plus_one} onChange={set('plus_one')} placeholder="Pusti prazno, če prideš sam" />
+              </label>
+              <label className="field">
+                <span>Do katere ure zdržim?</span>
+                <input type="range" min={0} max={STAY_LEVELS.length - 1} step={1} value={f.stay} onChange={set('stay')} />
+                <div className="stay-out">
+                  <b>{stay.time}</b> {stay.label}
+                </div>
+              </label>
+            </div>
+          )}
+
+          {f.status === 'no' && (
+            <div className="fields">
+              <div className="excuse-preview">
+                Tvoj uradni izgovor bo: <em>»{excuseFor(g.id)}«</em>
+              </div>
+              <label className="field">
+                <span>Vsaj novoletna želja za 2027? ✨</span>
+                <textarea rows={2} maxLength={500} value={f.wish_2027} onChange={set('wish_2027')} />
+              </label>
+            </div>
+          )}
+
+          <button className="btn gold" disabled={busy}>
+            {busy ? 'Pošiljam …' : 'Oddaj odgovor'}
+          </button>
+          {msg?.ok && <p className="ok">{msg.ok}</p>}
+          {msg?.err && <p className="err">{msg.err}</p>}
+        </>
+      )}
+    </form>
+  );
+}
