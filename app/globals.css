@@ -651,3 +651,18 @@ code { background: rgba(255, 255, 255, 0.08); padding: 0.1rem 0.35rem; border-ra
 .welcome-pop { font-size: clamp(3rem, 12vw, 5rem); animation: wobble 0.6s ease-in-out infinite; }
 .welcome-hi { font-family: var(--kitsch); font-size: clamp(2.4rem, 11vw, 6rem); line-height: 1; color: var(--gold-2); text-shadow: 0 4px 0 #6b1d1d, 0 0 40px rgba(245, 215, 110, 0.6); }
 .welcome-sub { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 5vw, 2.4rem); color: #fff; margin: 0.3rem 0 0.4rem; }
+
+/* ---------------------------------------------------------- uvodna vprašanja */
+.intro-box { position: relative; min-height: 440px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.intro-dots { position: absolute; top: 1.2rem; left: 0; right: 0; display: flex; justify-content: center; gap: 0.4rem; }
+.intro-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.15); transition: background 0.3s; }
+.intro-dots span.on { background: var(--gold-2); box-shadow: 0 0 8px var(--gold); }
+.intro-step { animation: introIn 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes introIn { from { transform: translateX(60px) scale(0.85) rotate(4deg); opacity: 0; } }
+.intro-emoji { font-size: clamp(3.5rem, 14vw, 5rem); animation: wobble 1.4s ease-in-out infinite; display: inline-block; }
+.intro-q { font-family: var(--kitsch); font-size: clamp(1.6rem, 6.5vw, 2.4rem); line-height: 1.15; color: var(--gold-2); margin: 0.8rem 0 1.6rem; font-weight: 400; }
+.intro-btns { display: flex; flex-direction: column; gap: 0.7rem; align-items: center; }
+.intro-yes { max-width: 340px; font-family: var(--kitsch); font-weight: 400; font-size: 1.15rem; letter-spacing: 0.03em; }
+.intro-no { min-width: 120px; transition: left 0.18s ease, top 0.18s ease; }
+.intro-no.floating { position: absolute; z-index: 5; }
+.intro-skip { position: absolute; bottom: 0.8rem; right: 1rem; background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.78rem; cursor: pointer; opacity: 0.6; }

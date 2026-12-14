@@ -12,6 +12,7 @@ import Songs from '@/components/Songs';
 import Bets from '@/components/Bets';
 import Rating from '@/components/Rating';
 import Welcome from '@/components/Welcome';
+import Intro from '@/components/Intro';
 import { GuestList, Shame, Stats, Wall } from '@/components/Sections';
 
 function formatDate(d) {
@@ -29,6 +30,20 @@ export default function Home() {
   const [state, setState] = useState(null);
   const [welcome, setWelcome] = useState(false);
   const endWelcome = useCallback(() => setWelcome(false), []);
+  const [introDone, setIntroDone] = useState(null);
+  useEffect(() => {
+    try {
+      setIntroDone(localStorage.getItem('zurka_intro') === '1');
+    } catch {
+      setIntroDone(false);
+    }
+  }, []);
+  const finishIntro = useCallback(() => {
+    try {
+      localStorage.setItem('zurka_intro', '1');
+    } catch {}
+    setIntroDone(true);
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -55,6 +70,9 @@ export default function Home() {
         </div>
       </main>
     );
+
+  if (state.locked && introDone === null) return <main className="loading">🍾</main>;
+  if (state.locked && !introDone) return <><Fireworks /><Intro onDone={finishIntro} /></>;
 
   if (state.locked) return <><Fireworks /><Gate party={state.party} onEnter={() => { setWelcome(true); load(); }} /></>;
 
@@ -101,7 +119,7 @@ export default function Home() {
             <span>🕗</span>
             <div>
               <b>od {settings.party_time} naprej</b>
-              <small>Zamudniki pomivajo kozarce.</small>
+              <small>Si perejt?</small>
             </div>
           </div>
           <div className="info-item">
