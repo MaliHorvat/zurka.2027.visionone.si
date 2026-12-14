@@ -111,7 +111,7 @@ export default function RsvpForm({ guests, onSaved }) {
             <small className="muted">
               {g.has_pin
                 ? 'Isti PIN, kot si ga izbral prvič.'
-                : 'Da ti kak šaljivec ne bo spreminjal odgovora. Zapomni si ga!'}
+                : 'Nastavi si PIN, ke ti nede kdo vdrja v MEGA ŽUR in te odjava! 🔐'}
             </small>
           </label>
 
