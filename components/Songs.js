@@ -73,9 +73,7 @@ export default function Songs({ guests }) {
         {err && <p className="err">{err}</p>}
       </form>
 
-      {!songs ? null : songs.length === 0 ? (
-        <p className="muted center">Lista je prazna. DJ bo vrtel, kar bo hotel. Nevarno! 😱</p>
-      ) : (
+      {!songs || songs.length === 0 ? null : (
         <ol className="chart">
           {songs.map((s, i) => (
             <li key={s.id} className={i < 3 ? `top top${i + 1}` : ''}>
