@@ -29,7 +29,7 @@ const STEPS = [
   {
     emoji: '🍺',
     q: 'Pa za konec: kak dugo zdržiš?',
-    yes: ['Do polnoči', 'Do vujtrega', 'Do 2028'],
+    yes: ['Do punoči', 'Do vüjtrega', 'Do 2028'],
   },
   {
     emoji: '🔥',
