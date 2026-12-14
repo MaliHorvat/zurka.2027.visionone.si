@@ -4,11 +4,11 @@ const site = process.env.SITE_URL || 'https://zurka.2027.visionone.si';
 
 export const metadata = {
   metadataBase: new URL(site),
-  title: 'New Year Party 2027 – Mega super bombastično',
+  title: 'Party do posronega 2027 – Mega super bombastično',
   description: 'Silvestrovo 2026 → 2027. Kultivator team. Prijava obvezna, izgovori sramotni.',
   robots: { index: false, follow: false },
   openGraph: {
-    title: 'New Year Party 2027 – Mega super bombastično 🎆',
+    title: 'Party do posronega 2027 – Na silo na silo 🎆',
     description: 'Si povabljen? Vpiši skrivno kodo in povej, ali prideš. Dezerterji gredo na sramotilno tablo.',
     type: 'website',
   },

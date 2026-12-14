@@ -82,12 +82,30 @@ h3 { margin: 0 0 0.6rem; font-size: 1.05rem; }
   display: inline-block;
 }
 .title-sub {
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
   font-family: var(--serif);
   font-style: italic;
+  font-weight: 600;
   color: var(--gold-3);
-  font-size: 1.15rem;
+  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+  line-height: 1.15;
+  text-shadow: 0 2px 18px rgba(212, 175, 55, 0.45);
 }
+.slogan {
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: 0.35rem 1.1rem;
+  font-family: var(--kitsch);
+  font-size: clamp(1.1rem, 3.4vw, 1.7rem);
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(90deg, #ff4fa3, #ff8a3d);
+  border-radius: 10px;
+  transform: rotate(-3deg);
+  box-shadow: 0 6px 24px rgba(255, 79, 163, 0.45);
+  animation: slogan 1.4s ease-in-out infinite;
+}
+@keyframes slogan { 0%, 100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(2deg) scale(1.08); } }
 @keyframes rainbow { to { background-position: 300% 0; } }
 @keyframes wobble { 0%, 100% { transform: rotate(-1.5deg) scale(1); } 50% { transform: rotate(1.5deg) scale(1.04); } }
 

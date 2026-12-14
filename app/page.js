@@ -76,6 +76,7 @@ export default function Home() {
         <h1 className="title-main">{name.main}</h1>
         {name.mid && <div className="title-kitsch">{name.mid}</div>}
         {name.sub && <div className="title-sub">{name.sub}</div>}
+        <div className="slogan">Na silo na silo</div>
         <Countdown settings={settings} />
         <div className="info">
           <div className="info-item">

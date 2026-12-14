@@ -41,6 +41,7 @@ export default function Gate({ party, onEnter }) {
         <h1 className="title-main">{party?.main || 'New Year Party'}</h1>
         {party?.mid && <div className="title-kitsch">{party.mid}</div>}
         {party?.sub && <div className="title-sub">{party.sub}</div>}
+        <div className="slogan">Na silo na silo</div>
         <form onSubmit={submit}>
           <label className="field">
             <span>Skrivna koda</span>
