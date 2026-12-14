@@ -133,7 +133,7 @@ export function Stats({ guests }) {
       <div className="stats">
         <div className="stat"><b>{yes.length}</b><span>glav na žurki</span></div>
         <div className="stat"><b>{pct}%</b><span>udeležba</span></div>
-        <div className="stat"><b>{no.length}</b><span>dezerterjev</span></div>
+        <div className="stat"><b>{no.length}</b><span>partibrejkerof</span></div>
         <div className="stat"><b>{pending.length}</b><span>še razmišlja</span></div>
         <div className="stat wide">
           <b>{avg === null ? '?' : STAY_LEVELS[avg].time}</b>
