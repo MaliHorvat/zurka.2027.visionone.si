@@ -461,7 +461,6 @@ function AdminBets({ guests }) {
   return (
     <div className="card">
       <h2>Stave – uradni zmagovalci</h2>
-      <p className="hint">Po žurki izberi, kdo je res zmagal. Na portalu se prikaže 🏆, gostje pa vidijo, ali so zadeli.</p>
       <div className="grid2">
         {BETS.map((b) => {
           const d = data[b.key] || { counts: {}, winner: null };
