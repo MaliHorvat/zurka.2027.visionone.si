@@ -612,3 +612,42 @@ code { background: rgba(255, 255, 255, 0.08); padding: 0.1rem 0.35rem; border-ra
 .tv-corner { position: absolute; left: 1.4rem; top: 1.2rem; padding: 0.6rem 1rem; border-radius: 14px; background: rgba(0, 0, 0, 0.55); border: 1px solid var(--line); display: flex; flex-direction: column; }
 .tv-corner b { font-family: var(--serif); color: var(--gold-2); font-size: 1.3rem; }
 .tv-corner span { font-family: var(--kitsch); color: #fff; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------- mobilni meni */
+@media (max-width: 700px) {
+  .nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 0.15rem;
+    padding: 0.4rem 0.5rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(90deg, #000 88%, transparent);
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; font-size: 0.78rem; padding: 0.3rem 0.6rem; white-space: nowrap; }
+  .hero { padding-top: 2.2rem; }
+}
+
+/* ---------------------------------------------------------- animacija ob vstopu */
+.welcome { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; overflow: hidden; transition: opacity 0.6s ease; }
+.welcome.out { opacity: 0; pointer-events: none; }
+.curtain {
+  position: absolute; top: 0; bottom: 0; width: 50.5%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 18px, rgba(255, 255, 255, 0.05) 18px 36px),
+    linear-gradient(180deg, #8b0f2e, #4a0718);
+  box-shadow: inset 0 -40px 60px rgba(0, 0, 0, 0.5);
+  transition: transform 1.1s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.curtain.left { left: 0; border-right: 4px solid var(--gold); }
+.curtain.right { right: 0; border-left: 4px solid var(--gold); }
+.welcome.open .curtain.left, .welcome.out .curtain.left { transform: translateX(-102%); }
+.welcome.open .curtain.right, .welcome.out .curtain.right { transform: translateX(102%); }
+.welcome-text { position: relative; text-align: center; animation: welcomeIn 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) both; transition: transform 0.9s, opacity 0.9s; }
+.welcome.open .welcome-text, .welcome.out .welcome-text { transform: scale(1.4); opacity: 0; }
+@keyframes welcomeIn { from { transform: scale(0.3) rotate(-10deg); opacity: 0; } }
+.welcome-pop { font-size: clamp(3rem, 12vw, 5rem); animation: wobble 0.6s ease-in-out infinite; }
+.welcome-hi { font-family: var(--kitsch); font-size: clamp(2.4rem, 11vw, 6rem); line-height: 1; color: var(--gold-2); text-shadow: 0 4px 0 #6b1d1d, 0 0 40px rgba(245, 215, 110, 0.6); }
+.welcome-sub { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 5vw, 2.4rem); color: #fff; margin: 0.3rem 0 0.4rem; }

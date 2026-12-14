@@ -11,6 +11,7 @@ import Memories from '@/components/Memories';
 import Songs from '@/components/Songs';
 import Bets from '@/components/Bets';
 import Rating from '@/components/Rating';
+import Welcome from '@/components/Welcome';
 import { GuestList, Shame, Stats, Wall } from '@/components/Sections';
 
 function formatDate(d) {
@@ -26,6 +27,8 @@ function formatDate(d) {
 
 export default function Home() {
   const [state, setState] = useState(null);
+  const [welcome, setWelcome] = useState(false);
+  const endWelcome = useCallback(() => setWelcome(false), []);
 
   const load = useCallback(async () => {
     try {
@@ -53,7 +56,7 @@ export default function Home() {
       </main>
     );
 
-  if (state.locked) return <><Fireworks /><Gate party={state.party} onEnter={load} /></>;
+  if (state.locked) return <><Fireworks /><Gate party={state.party} onEnter={() => { setWelcome(true); load(); }} /></>;
 
   const { settings, guests } = state;
   const name = splitPartyName(settings.party_name);
@@ -63,6 +66,7 @@ export default function Home() {
 
   return (
     <>
+      {welcome && <Welcome onDone={endWelcome} />}
       <Fireworks />
       <nav className="nav no-fw">
         <a href="#prijava">Prijava</a>
